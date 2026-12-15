@@ -1,9 +1,10 @@
 # FreshTrack — Play Console handoff
 
-Working draft for `io.github.kaonashi98.freshtrack`. A signed provisional
-`1.0.1+14` candidate was built locally on October 20; see
-[the current audit](RELEASE_AUDIT_2026-10-20.md) for its hash and verification
-boundaries. Version code availability and Play signing still need confirmation.
+The [Italian listing](play_store_listing_it.md) and
+[US English listing](play_store_listing_en.md) contain the Google Play titles
+and both descriptions for `io.github.kaonashi98.freshtrack`. The app label on
+the phone remains `FreshTrack`. The [October 20 audit](RELEASE_AUDIT_2026-10-20.md)
+covers the earlier `1.0.1+14` candidate.
 Check the live privacy page before copying these answers into Play Console.
 Console labels can change; read each displayed question before confirming it.
 
@@ -24,11 +25,10 @@ Poi completare questi passaggi:
    Play App Signing.
 6. Icona `docs/play-store/play-store-icon-512.png` e feature graphic
    `docs/play-store/feature-graphic-1024x500.png`.
-7. Screenshot telefono: rimuovi dalla Console il vecchio screenshot della
-   lista prodotti che mostra Ibuprofene. Carica gli otto PNG numerati delle
-   rispettive cartelle, in ordine 01–08, dopo il controllo finale rispetto al
-   bundle da pubblicare.
-8. Testi da `docs/play_store_listing_en.md` e `docs/play_store_listing_it.md`.
+7. Confronta gli [screenshot per smartphone](play-store/README.md) con la
+   versione da pubblicare. Per ogni lingua usa le immagini in ordine 01–08.
+8. Copia nome, descrizione breve e descrizione completa dalla scheda
+   [italiana](play_store_listing_it.md) o [inglese](play_store_listing_en.md).
 9. Data Safety, classificazione, pubblico non infantile e dichiarazione salute
    come nelle sezioni sotto.
 10. Controlla il test chiuso esistente e il Pre-launch report; verifica
@@ -49,13 +49,8 @@ Poi completare questi passaggi:
 - Target audience: not designed for children; select only the age groups that
   match the intended adult/general audience.
 
-The English and Italian copy is in `play_store_listing_en.md` and
-`play_store_listing_it.md`. Upload phone screenshots 01–08, in order, from
-`docs/play-store/candidate-2026-10-20/en/` and
-`docs/play-store/candidate-2026-10-20/it/`, after editorial approval and
-comparison with the exact release selected in Console. These are real,
-uncomposited candidate captures. The previous `screenshots-benefits*` sets
-and any screenshot showing a medicine product remain obsolete for this release.
+Use the [Google Play assets](play-store/README.md) for the corresponding
+language. Check screenshots 01–08 against the release selected in Play Console.
 
 ## Permissions and core behavior
 
@@ -169,10 +164,6 @@ a test track.
 - AAB: `build/app/outputs/bundle/release/app-release.aab`.
 - Icon: `docs/play-store/play-store-icon-512.png`.
 - Feature graphic: `docs/play-store/feature-graphic-1024x500.png`.
-- English phone screenshots: files 01–08 in
-  `docs/play-store/screenshots-benefits-en/`.
-- Italian phone screenshots: files 01–08 in
-  `docs/play-store/screenshots-benefits/`.
-- English copy: `docs/play_store_listing_en.md`.
-- Italian copy: `docs/play_store_listing_it.md`.
+- [English listing and phone screenshots](play_store_listing_en.md)
+- [Italian listing and phone screenshots](play_store_listing_it.md)
 - Privacy URL: `https://kaonashi98.github.io/FreshTrack/`.

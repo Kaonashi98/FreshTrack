@@ -30,54 +30,32 @@ void main() {
     expect(policy, isNot(contains('Non è un dispositivo medico')));
   });
 
-  test('le bozze delle schede Play rispettano i limiti dei testi', () {
-    final italian = File('docs/play_store_listing_it.md').readAsStringSync();
-    final english = File('docs/play_store_listing_en.md').readAsStringSync();
+  test('la scheda Play italiana contiene i tre testi nei limiti previsti', () {
+    final listing = File('docs/play_store_listing_it.md').readAsStringSync();
+    expect(_field(listing, 'Nome', 30), 'FreshTrack: Gestione scadenze');
+    expect(_field(listing, 'Descrizione breve', 80), contains('scadenza'));
+    final description = _field(listing, 'Descrizione completa', 4000);
+    expect(description, contains('italiano e inglese'));
+    expect(description, contains('30 giorni'));
+    expect(description, contains('Google ML Kit'));
+  });
 
-    expect(italian, contains('prossimo bundle'));
-    expect(italian, contains('italiana o inglese'));
-    expect(english, contains('next bundle'));
-    expect(english, contains('automatic Italian/English'));
-    expect(english, isNot(contains('medicines')));
-
-    expect(
-      _section(italian, '## Nome', '## Descrizione breve').length,
-      lessThanOrEqualTo(30),
-    );
-    expect(
-      _section(english, '## App name', '## Short description').length,
-      lessThanOrEqualTo(30),
-    );
-    expect(
-      _section(
-        italian,
-        '## Descrizione breve',
-        '## Descrizione completa',
-      ).length,
-      lessThanOrEqualTo(80),
-    );
-    expect(
-      _section(english, '## Short description', '## Full description').length,
-      lessThanOrEqualTo(80),
-    );
-    expect(
-      _section(
-        italian,
-        '## Descrizione completa',
-        '## Bozza note di rilascio',
-      ).length,
-      lessThanOrEqualTo(4000),
-    );
-    expect(
-      _section(english, '## Full description', '## Draft release notes').length,
-      lessThanOrEqualTo(4000),
-    );
+  test('la scheda Play inglese contiene i tre testi nei limiti previsti', () {
+    final listing = File('docs/play_store_listing_en.md').readAsStringSync();
+    expect(_field(listing, 'App name', 30), 'FreshTrack: Expiration Tracker');
+    expect(_field(listing, 'Short description', 80), contains('expiration'));
+    final description = _field(listing, 'Full description', 4000);
+    expect(description, contains('English and Italian'));
+    expect(description, contains('30 days'));
+    expect(description, contains('Google ML Kit'));
+    expect(description, isNot(contains('medicines')));
   });
 }
 
-String _section(String document, String startHeading, String endHeading) {
-  final start = document.indexOf(startHeading);
-  final end = document.indexOf(endHeading, start + startHeading.length);
-  if (start < 0 || end < 0) return '';
-  return document.substring(start + startHeading.length, end).trim();
+String _field(String document, String heading, int limit) {
+  final sections = document.replaceAll('\r\n', '\n').split('\n## ');
+  final field = sections.singleWhere((s) => s.startsWith('$heading\n'));
+  final text = field.substring(heading.length).trim();
+  expect(text.length, inInclusiveRange(1, limit), reason: heading);
+  return text;
 }

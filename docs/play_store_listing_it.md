@@ -2,62 +2,72 @@
 
 ## Nome
 
-FreshTrack
+FreshTrack: Gestione scadenze
 
 ## Descrizione breve
 
-Organizza dispensa e cura personale, ricorda le scadenze e riduci gli sprechi.
+Fotografa le date di scadenza e ricevi promemoria per ridurre gli sprechi.
 
 ## Descrizione completa
 
-FreshTrack è l’app semplice e privata che ti aiuta a tenere sotto controllo
-alimenti, bevande e prodotti per la cura personale, ricordando cosa
-usare o consumare prima.
+Hai mai dimenticato un alimento in frigorifero o ritrovato un prodotto già scaduto?
 
-Registra un prodotto partendo da nome e scadenza. Puoi riutilizzare i prodotti
-già inseriti, duplicarli, aggiungerne più di uno di seguito oppure scansionare
-il barcode. La dashboard mette in evidenza le priorità, mentre ricerca, filtri
-e ordinamento rendono immediato trovare ciò che serve.
+Con FreshTrack puoi organizzare le tue scadenze, scoprire quali prodotti utilizzare prima e ricevere promemoria personalizzati per ridurre gli sprechi quotidiani.
 
-Funzioni principali:
+Scansiona un codice a barre, fotografa la data di scadenza oppure aggiungi manualmente un prodotto in pochi passaggi.
 
-- gestione offline di alimenti, bevande e prodotti personali;
-- promemoria locali nel giorno della scadenza e, se lo imposti, nei giorni
-  precedenti (verso l’orario scelto; Android può ritardarli, ma FreshTrack li
-  recupera all’apertura e può usare allarmi più puntuali se li consenti);
-- foto da fotocamera o galleria;
-- scansione barcode con zoom, torcia, foto o codice inserito a mano, ricerca
-  opzionale nei cataloghi Open Facts e inserimento sempre disponibile;
-- lettura sul dispositivo della scadenza da una foto ravvicinata, con conferma
-  obbligatoria;
-- backup completo di prodotti, preferenze e foto, con salvataggio, condivisione
-  verso un altro telefono e anteprima prima del ripristino;
-- esportazione CSV per Excel e Fogli Google;
-- categorie per alimenti, bevande, cura personale, pulizia e altri prodotti;
-- stato consumato, utilizzato o buttato con possibilità di ripristino;
-- ricerca, categorie e ordinamento per scadenza;
-- tema chiaro, scuro o di sistema;
-- lingua italiana o inglese, selezionata automaticamente dal telefono o
-  manualmente dalle Impostazioni.
+Gestisci alimenti, bevande, prodotti per la cura personale, detergenti e altri prodotti di uso quotidiano in un’unica applicazione.
 
-Privacy prima di tutto: FreshTrack non richiede un account, non contiene
-pubblicità e non invia allo sviluppatore inventario, foto o scadenze. Una
-ricerca barcode avviata dall'utente invia il codice cercato a Open Food Facts e
-può essere reindirizzata a Open Beauty Facts, Open Pet Food Facts o Open Products Facts.
-Il riconoscimento del testo avviene sul dispositivo; gli SDK Google ML Kit
-possono trasmettere informazioni tecniche e diagnostiche, ma non il contenuto
-delle immagini o dell'inventario.
+Nessun account richiesto. Nessuna pubblicità. Inventario disponibile anche offline.
 
-FreshTrack è pensata per un telefono in casa. Non c’è un elenco famiglia né un
-account cloud: per copiare l’inventario su un altro dispositivo usa Condividi
-backup, poi Ripristina sull’altro telefono.
+FUNZIONALITÀ PRINCIPALI
 
-## Bozza note di rilascio per il prossimo bundle
+• Gestione intelligente delle scadenze
+Scopri a colpo d’occhio cosa scade oggi, quali prodotti scadranno nei prossimi sette giorni e quali sono già scaduti. Organizza le tue priorità e utilizza prima i prodotti più vicini alla scadenza.
 
-La ricerca barcode può trovare alimenti, cosmetici, cibo per animali e altri
-oggetti presenti nei cataloghi Open Facts. Restano disponibili inserimento
-manuale, promemoria, backup e interfaccia italiana/inglese. Confermare queste
-note solo dopo aver generato e verificato il nuovo bundle.
+• Riconoscimento delle scadenze tramite foto
+Scatta una foto ravvicinata della data di scadenza riportata sulla confezione. FreshTrack utilizza il riconoscimento del testo direttamente sul dispositivo per suggerirti la data. Controllala e confermala prima di salvare il prodotto.
+
+• Scanner di codici a barre
+Scansiona un codice a barre con la fotocamera, seleziona un’immagine dalla galleria oppure inserisci il codice manualmente. Cerca le informazioni del prodotto attraverso i cataloghi Open Facts e completa i dettagli disponibili.
+
+• Promemoria personalizzabili
+Ricevi una notifica nel giorno della scadenza e, se lo desideri, un promemoria aggiuntivo fino a 30 giorni prima. Scegli l’orario degli avvisi e attiva promemoria più puntuali concedendo l’apposita autorizzazione Android.
+
+• Inserimento semplice e veloce
+Bastano un nome e una data di scadenza per iniziare. Riutilizza i prodotti già inseriti, duplica quelli esistenti oppure registra più prodotti consecutivamente.
+
+• Inventario personalizzato
+Aggiungi fotografie, quantità, unità di misura, date di acquisto e descrizioni per avere tutte le informazioni che ti servono sempre a portata di mano.
+
+• Ricerca, filtri e categorie
+Trova rapidamente i tuoi prodotti, filtrali per categoria o stato e ordinali per nome, scadenza o data di inserimento.
+
+• Storico dei prodotti
+Contrassegna i prodotti come consumati, utilizzati o buttati. Consulta l’archivio e ripristina i prodotti quando necessario.
+
+• Backup e ripristino
+Crea un backup completo dei tuoi prodotti, delle fotografie e delle preferenze. Trasferisci l’inventario su un altro dispositivo e visualizza un’anteprima del backup prima di ripristinarlo.
+
+• Esportazione CSV
+Esporta il tuo inventario in un file CSV compatibile con Microsoft Excel e Fogli Google.
+
+• Tema e lingua
+Scegli tra tema chiaro, scuro o automatico in base alle impostazioni del telefono. FreshTrack è disponibile in italiano e inglese, con selezione automatica della lingua e possibilità di modificarla manualmente.
+
+LA TUA PRIVACY AL PRIMO POSTO
+
+Il tuo inventario, le fotografie e le date di scadenza vengono conservati localmente sul dispositivo e non vengono inviati allo sviluppatore.
+
+FreshTrack funziona senza registrazione e senza pubblicità. Puoi gestire il tuo inventario anche senza connessione a Internet.
+
+Le ricerche online facoltative dei codici a barre utilizzano i cataloghi Open Facts. Il riconoscimento del testo avviene direttamente sul dispositivo. Google ML Kit può trasmettere informazioni tecniche e diagnostiche.
+
+FreshTrack è pensata per un utilizzo individuale, senza account cloud o sincronizzazione automatica tra dispositivi.
+
+MENO SPRECHI, PIÙ VALORE A CIÒ CHE HAI
+
+Ricorda cosa hai acquistato, utilizza i prodotti prima che scadano e rendi più semplice l’organizzazione della tua quotidianità.
 
 ## Risorse Play Console
 
@@ -66,8 +76,8 @@ note solo dopo aver generato e verificato il nuovo bundle.
 - email di assistenza: nicolazingaro.dev@gmail.com
 - icona `docs/play-store/play-store-icon-512.png`
 - feature graphic `docs/play-store/feature-graphic-1024x500.png`
-- screenshot telefono: `docs/play-store/candidate-2026-10-20/it/`
-  (catture del candidato locale; approvare e confrontare con la release finale)
+- [Screenshot per smartphone in italiano](play-store/Google-Play-1.0.2/Italiano)
+- [Note di rilascio della versione 1.0.2 (15)](play-store/1.0.2-15.txt)
 
 ## Data Safety
 

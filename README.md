@@ -188,8 +188,8 @@ e prodotti per la cura personale. Sono pianificati per versioni successive:
 ## Pubblicazione
 
 - [Checklist di rilascio](docs/release_checklist.md)
-- [Bozza della scheda Google Play](docs/play_store_listing_it.md)
-- [Scheda Google Play in inglese](docs/play_store_listing_en.md)
+- [FreshTrack: Gestione scadenze](docs/play_store_listing_it.md) — scheda Google Play in italiano
+- [FreshTrack: Expiration Tracker](docs/play_store_listing_en.md) — scheda Google Play in inglese
 - [Handoff Play Console](docs/play_console_handoff.md)
 - [Asset Google Play](docs/play-store/README.md)
 - [Informativa sulla privacy](PRIVACY_POLICY.md)

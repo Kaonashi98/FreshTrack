@@ -2,60 +2,72 @@
 
 ## App name
 
-FreshTrack
+FreshTrack: Expiration Tracker
 
 ## Short description
 
-Track pantry and personal care expiry dates, get reminders, and reduce waste.
+Scan expiration dates with your camera and get reminders to reduce waste.
 
 ## Full description
 
-FreshTrack is a simple, private app that helps you keep food, drinks,
-and personal care products organized, so you know what to use first.
+Have you ever forgotten about food in your fridge or found a product that had already expired?
 
-Add a product starting with its name and expiration date. Reuse previous
-products, duplicate an entry, add several items in a row, or scan a barcode.
-The dashboard highlights your priorities, while search, filters and sorting make
-everything easy to find.
+FreshTrack helps you organize expiration dates, discover which products to use first and receive personalized reminders to reduce everyday waste.
 
-Main features:
+Scan a barcode, take a photo of an expiration date or add a product manually in just a few steps.
 
-- offline management of food, drinks and personal care products;
-- local reminders on the expiration date and, if enabled, a configurable number
-  of days beforehand (around your selected time; Android may delay delivery,
-  but FreshTrack recovers missed alerts when you open the app and can use more
-  precise alarms if you allow them);
-- photos from the camera or gallery;
-- barcode scanning with auto-zoom, flashlight, a gallery photo or a typed code,
-  plus an optional lookup across the Open Facts catalogs and manual entry always available;
-- on-device expiration-date recognition from a close-up photo, always requiring
-  your confirmation;
-- complete backup of products, preferences and photos, with save, share to
-  another phone, and a preview before restoring;
-- CSV export for Excel and Google Sheets;
-- categories for food, drinks, personal care, cleaning and other products;
-- consumed, used or discarded states, with the option to restore an item;
-- search, category filters and expiration-date sorting;
-- light, dark or system theme;
-- automatic Italian/English language selection, with a manual language setting.
+Manage food, beverages, personal care items, cleaning supplies and other everyday household products in one convenient app.
 
-Privacy first: FreshTrack requires no account, contains no advertising and does
-not send your inventory, photos or expiration dates to the developer. A barcode
-lookup you start sends the searched code to Open Food Facts and may be redirected
-to Open Beauty Facts, Open Pet Food Facts or Open Products Facts. Text recognition
-runs on the device; Google ML Kit SDKs may transmit technical and diagnostic
-information, but not the contents of your images or inventory.
+No account required. No ads. Manage your inventory even offline.
 
-FreshTrack is designed for one phone in the household. There is no family list
-or cloud account: to copy the inventory onto another device, use Share backup,
-then Restore on the other phone.
+KEY FEATURES
 
-## Draft release notes for the next bundle
+• Smart expiration date tracking
+See at a glance what expires today, which products will expire within the next seven days and which have already expired. Organize your priorities and use products before they expire.
 
-Barcode lookup can find food, cosmetics, pet food and other items present in the
-Open Facts catalogs. Manual entry, reminders, backups and the Italian/English
-interface remain available. Confirm these notes only after building and
-verifying the new bundle.
+• Expiration date recognition from photos
+Take a close-up photo of the expiration date printed on the package. FreshTrack uses on-device text recognition to suggest the date. Review and confirm it before saving your product.
+
+• Barcode scanner
+Scan a barcode with your camera, select an image from your gallery or enter the code manually. Look up product information through the Open Facts catalogs and fill in the available details.
+
+• Customizable reminders
+Receive a notification on the expiration date and, if you wish, an additional reminder up to 30 days in advance. Choose your preferred notification time and enable more precise reminders by granting the appropriate Android permission.
+
+• Quick and easy product entry
+All you need is a name and an expiration date to get started. Reuse previous entries, duplicate existing products or add multiple items in a row.
+
+• Personalized inventory
+Add photos, quantities, units of measurement, purchase dates and descriptions to keep all the information you need at your fingertips.
+
+• Search, filters and categories
+Quickly find your products, filter them by category or status and sort them by name, expiration date or date added.
+
+• Product history
+Mark products as consumed, used or discarded. Browse your archive and restore items whenever needed.
+
+• Backup and restore
+Create a complete backup of your products, photos and preferences. Transfer your inventory to another device and preview your backup before restoring it.
+
+• CSV export
+Export your inventory to a CSV file compatible with Microsoft Excel and Google Sheets.
+
+• Theme and language
+Choose between light mode, dark mode and your device’s system theme. FreshTrack is available in English and Italian, with automatic language selection and the option to change it manually.
+
+YOUR PRIVACY COMES FIRST
+
+Your inventory, photos and expiration dates are stored locally on your device and are not sent to the developer.
+
+FreshTrack works without registration or advertising. You can manage your inventory even without an Internet connection.
+
+Optional online barcode searches use the Open Facts catalogs. Text recognition takes place directly on your device. Google ML Kit may transmit technical and diagnostic information.
+
+FreshTrack is designed for individual use, without a cloud account or automatic synchronization between devices.
+
+LESS WASTE, MORE VALUE FROM WHAT YOU HAVE
+
+Remember what you buy, use products before they expire and make everyday organization easier.
 
 ## Play Console resources
 
@@ -63,8 +75,8 @@ verifying the new bundle.
 - support email: nicolazingaro.dev@gmail.com
 - icon: `docs/play-store/play-store-icon-512.png`
 - feature graphic: `docs/play-store/feature-graphic-1024x500.png`
-- phone screenshots: `docs/play-store/candidate-2026-10-20/en/`
-  (local candidate captures; approve and compare with the final release before upload)
+- [Phone screenshots in English](play-store/Google-Play-1.0.2/Inglese)
+- [Release notes for version 1.0.2 (15)](play-store/1.0.2-15.txt)
 
 ## Recommended listing configuration
 
