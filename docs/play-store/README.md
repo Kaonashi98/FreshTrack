@@ -1,18 +1,27 @@
 # Asset Google Play
 
-## Candidato corrente — 20 ottobre 2026
+## FreshTrack 1.0.2 (15) — 15 dicembre 2026
 
-Il set corrente di catture reali è in
-[`candidate-2026-10-20/`](candidate-2026-10-20/README.md): otto PNG per lingua,
-1080×2400, provenienza e hash documentati. Non contiene nuove composizioni
-promozionali: conserva le schermate integrali del candidato locale `1.0.1+14`.
-Va approvato e confrontato con la release effettivamente scelta prima dell'upload.
+| Lingua | Screenshot per smartphone | Formato |
+| --- | --- | --- |
+| Italiano | [8 immagini in ordine di caricamento](Google-Play-1.0.2/Italiano) | PNG RGB, 1080 × 1920 px |
+| Inglese | [8 immagini in ordine di caricamento](Google-Play-1.0.2/Inglese) | PNG RGB, 1080 × 1920 px |
 
-Le composizioni `screenshots-benefits/` e `screenshots-benefits-en/`, insieme
-alle anteprime `preview-it.png` e `preview-en.png`, sono **storiche**: tutte le
-immagini 01–08 vanno sostituite nella selezione destinata al nuovo rilascio.
-In particolare 03 mostra il vecchio modulo e 04 usa ancora la build 11.
-Non rigenerarle con le vecchie sorgenti per rappresentare la build 14.
+Ho acquisito entrambe le serie sull’emulatore Pixel 8 con la build di debug
+`1.0.2+15` e il rendering software. Ho escluso le barre di Android senza
+ridimensionare l’interfaccia. Le schermate 01–05 mostrano i prodotti di esempio
+nel tema scuro e le schermate 06–08 mostrano le impostazioni nel tema chiaro.
+
+Le [note della versione](1.0.2-15.txt) sono disponibili in entrambe le lingue.
+
+## Archivio
+
+Le [catture del 20 ottobre 2026](candidate-2026-10-20/README.md) documentano
+la versione `1.0.1+14` a 1080 × 2400 px. Le composizioni in
+`screenshots-benefits/` e `screenshots-benefits-en/` e le anteprime
+`preview-it.png` e `preview-en.png` appartengono alle versioni precedenti.
+La [revisione dell’interfaccia della build 10](../ui_leggibilita_build10_2026-09-08.md)
+documenta le prime anteprime del progetto.
 
 ## Inventario degli asset preesistenti
 
@@ -52,11 +61,7 @@ lingue sono indicate nel generatore.
 
 Ordine delle otto immagini: dashboard, inventario, aggiunta rapida, backup,
 scelta tra scansione e inserimento manuale, dettaglio prodotto, promemoria,
-tema e lingua. Le nuove catture 01, 02, 03 e 05–08 provengono dalla build
+tema e lingua. Le catture storiche 01, 02, 03 e 05–08 provengono dalla build
 `1.0.1+13` sull'emulatore Android nel tema chiaro, con tre prodotti dimostrativi
 non medici; la schermata 04 conserva la cattura della build 11, che mostra
-ancora le funzioni di creazione, ripristino ed esportazione del backup. Prima
-del rilascio finale ricontrollare ogni immagine rispetto al bundle pubblicato.
-Caricare gli otto PNG in ordine numerico nella scheda `it-IT` e gli otto PNG
-inglesi nella scheda `en-US`. Il vecchio screenshot dei prodotti con
-Ibuprofene resta escluso.
+ancora le funzioni di creazione, ripristino ed esportazione del backup.

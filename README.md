@@ -59,26 +59,18 @@ riconosciuto o inventario.
 
 ## Anteprima
 
-Interfaccia azzurra e verde della build 10, con testi più leggibili e schede
-colorate anche a inventario vuoto. Anteprime renderizzate dai widget Flutter,
-con dati dimostrativi dove presenti. Il [resoconto della revisione](docs/ui_leggibilita_build10_2026-09-08.md)
-documenta le modifiche e le verifiche.
+Ho acquisito queste schermate di FreshTrack 1.0.2 sull’emulatore Pixel 8 con
+prodotti di esempio. Le immagini a piena risoluzione sono disponibili in
+[italiano](docs/play-store/Google-Play-1.0.2/Italiano) e
+[inglese](docs/play-store/Google-Play-1.0.2/Inglese).
 
-| Home vuota: scuro | Home vuota: chiaro |
-| --- | --- |
-| ![Home vuota scura](docs/screenshots/ui-azzurro-v10/empty-dark-dashboard.png) | ![Home vuota chiara](docs/screenshots/ui-azzurro-v10/empty-light-dashboard.png) |
+| Scadenze | Prodotti | Aggiunta | Nuovo prodotto |
+| --- | --- | --- | --- |
+| ![Scadenze di oggi e dei prossimi sette giorni](docs/play-store/Google-Play-1.0.2/Italiano/01-Scadenze.png) | ![Inventario con ricerca e filtri](docs/play-store/Google-Play-1.0.2/Italiano/02-Prodotti.png) | ![Scelta tra scansione del codice e inserimento manuale](docs/play-store/Google-Play-1.0.2/Italiano/03-Aggiungi-prodotto.png) | ![Inserimento di un kiwi con scadenza tra sette giorni](docs/play-store/Google-Play-1.0.2/Italiano/04-Nuovo-prodotto.png) |
 
-| Dashboard | Prodotti |
-| --- | --- |
-| ![Dashboard](docs/screenshots/ui-azzurro-v10/light-dashboard.png) | ![Prodotti](docs/screenshots/ui-azzurro-v10/light-products.png) |
-
-| Nuovo prodotto | Impostazioni |
-| --- | --- |
-| ![Nuovo prodotto](docs/screenshots/ui-azzurro-v10/light-products-new.png) | ![Impostazioni](docs/screenshots/ui-azzurro-v10/light-settings.png) |
-
-| Tema scuro: home | Tema scuro: prodotti |
-| --- | --- |
-| ![Home scura](docs/screenshots/ui-azzurro-v10/dark-dashboard.png) | ![Prodotti scuri](docs/screenshots/ui-azzurro-v10/dark-products.png) |
+| Dettaglio | Notifiche | Dati e backup | Aspetto e lingua |
+| --- | --- | --- | --- |
+| ![Dettaglio della mozzarella con quantità e scadenza](docs/play-store/Google-Play-1.0.2/Italiano/05-Dettaglio-prodotto.png) | ![Impostazioni di preavviso e orario dei promemoria](docs/play-store/Google-Play-1.0.2/Italiano/06-Notifiche.png) | ![Backup, ripristino ed esportazione CSV](docs/play-store/Google-Play-1.0.2/Italiano/07-Dati-e-backup.png) | ![Scelta del tema e della lingua](docs/play-store/Google-Play-1.0.2/Italiano/08-Aspetto-e-lingua.png) |
 
 ## Stack tecnico
 
