@@ -51,3 +51,18 @@ app.*.map.json
 /android/keystore/
 *.jks
 *.keystore
+
+# Local audit reports and emulator exports
+/docs/correzioni_audit_*.md
+/docs/screenshots/**/*.xml
+/docs/screenshots/**/*.zip
+/docs/screenshots/**/CONTESTO_*.md
+
+# Local environment and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
