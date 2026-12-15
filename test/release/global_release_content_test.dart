@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('la versione sorgente è 1.0.1+14', () {
+  test('la versione sorgente è 1.0.2+15', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
-    expect(pubspec, contains('version: 1.0.1+14'));
+    expect(pubspec, contains('version: 1.0.2+15'));
   });
 
   test('la privacy pubblicabile copre entrambe le lingue e i fornitori', () {

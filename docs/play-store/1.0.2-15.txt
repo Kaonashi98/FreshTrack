@@ -1,0 +1,6 @@
+<en-US>
+I fixed an issue that could cause duplicate reminders when you reopened FreshTrack. If you turn on “More precise time” and allow exact alarms in Android, the setting now applies to reminders you’ve already scheduled too.
+</en-US>
+<it-IT>
+Ho corretto un problema che poteva far comparire due volte lo stesso promemoria alla riapertura di FreshTrack. Se attivi “Orario più puntuale” e autorizzi gli allarmi esatti su Android, ora l’impostazione si applica anche ai promemoria già programmati.
+</it-IT>

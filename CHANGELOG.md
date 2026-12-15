@@ -2,6 +2,15 @@
 
 Tutte le modifiche rilevanti di FreshTrack sono documentate in questo file.
 
+## [1.0.2+15] - Candidato del 14 dicembre 2026
+
+- Alla riapertura, FreshTrack riconosce i promemoria già visibili o aperti
+  e recupera separatamente le scadenze e i preavvisi mancanti.
+- Gli avvisi programmati si adeguano alla concessione o alla revoca del
+  permesso per gli allarmi esatti alla successiva sincronizzazione.
+- Aggiunti test di regressione per i duplicati, le autorizzazioni e il
+  ritorno agli allarmi approssimativi.
+
 ## [Non rilasciato] - 20 ottobre 2026
 
 - Scadenza obbligatoria scelta esplicitamente anche per inserimento manuale,

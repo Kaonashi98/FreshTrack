@@ -36,9 +36,8 @@ class LocalExpirationNotificationScheduler
   static const _settingsChannel = MethodChannel('freshtrack/system_settings');
   static const _scheduleSignaturesKey =
       'notifications.expiration_schedule_signatures.v1';
-  static const _catchUpDeliveredDateKey =
-      'notifications.catchup_delivered_date.v1';
-  static const _catchUpNotificationId = 910010;
+  static const _deliveredKey = 'notifications.delivered_plans.v2';
+  final _openedIds = <int>{};
   static const _testReminderId = 910001;
 
   final FlutterLocalNotificationsPlugin _plugin;
@@ -74,6 +73,7 @@ class LocalExpirationNotificationScheduler
     );
     final launchDetails = await _plugin.getNotificationAppLaunchDetails();
     if (launchDetails?.didNotificationLaunchApp ?? false) {
+      _rememberOpened(launchDetails?.notificationResponse);
       return _planner.dateFromPayload(
         launchDetails?.notificationResponse?.payload,
       );
@@ -140,7 +140,7 @@ class LocalExpirationNotificationScheduler
   }
 
   void _handleResponse(NotificationResponse response) {
-    unawaited(_markCatchUpDeliveredForPayload(response.payload));
+    _rememberOpened(response);
     final date = _planner.dateFromPayload(response.payload);
     if (date != null && !_openedDates.isClosed) _openedDates.add(date);
   }
@@ -216,6 +216,15 @@ class LocalExpirationNotificationScheduler
     final pending = await _plugin.pendingNotificationRequests();
     final pendingById = {for (final item in pending) item.id: item};
     final previousSignatures = await _readSignatures();
+    var useExact = false;
+    if (preferExactTimes && plans.isNotEmpty) {
+      try {
+        useExact = await canScheduleExactNotifications();
+      } catch (_) {
+        // If the capability check failed, try the alarm with normal fallback.
+        useExact = true;
+      }
+    }
     final nextSignatures = <String, String>{};
     var cancelled = 0;
     var scheduled = 0;
@@ -244,18 +253,19 @@ class LocalExpirationNotificationScheduler
         minute,
       );
       if (!scheduledDate.isAfter(now)) continue;
-      final signature = jsonEncode([
+      String signature(bool exact) => jsonEncode([
+        2, // v1 stored the requested mode, even after an inexact fallback.
         plan.title,
         plan.body,
         plan.payload,
         scheduledDate.millisecondsSinceEpoch,
         timeZoneIdentifier,
-        preferExactTimes,
+        exact,
       ]);
       final key = '${plan.id}';
       if (pendingById.containsKey(plan.id) &&
-          previousSignatures[key] == signature) {
-        nextSignatures[key] = signature;
+          previousSignatures[key] == signature(useExact)) {
+        nextSignatures[key] = signature(useExact);
         unchanged++;
         continue;
       }
@@ -264,16 +274,16 @@ class LocalExpirationNotificationScheduler
           await _plugin.cancel(id: plan.id);
           cancelled++;
         }
-        await _zonedSchedule(
+        final scheduledExactly = await _zonedSchedule(
           id: plan.id,
           title: plan.title,
           body: plan.body,
           scheduledDate: scheduledDate,
           payload: plan.payload,
-          preferExactTimes: preferExactTimes,
+          preferExactTimes: useExact,
           languageCode: languageCode,
         );
-        nextSignatures[key] = signature;
+        nextSignatures[key] = signature(scheduledExactly);
         scheduled++;
       } catch (_) {
         failed++;
@@ -320,41 +330,51 @@ class LocalExpirationNotificationScheduler
     );
     if (missed.isEmpty) return 0;
     final today = CivilDate.fromDateTime(now).toIso8601String();
-    final lastDelivered = await _schedulePreferences.getString(
-      _catchUpDeliveredDateKey,
-    );
-    if (lastDelivered == today) return 0;
-    final plan = missed.firstWhere(
-      (item) => item.id > 0,
-      orElse: () => missed.first,
-    );
+    final delivered =
+        (await _schedulePreferences.getStringList(_deliveredKey) ?? [])
+            .where((key) => key.startsWith('$today/'))
+            .toSet();
+    final active = <int?>{};
     try {
-      await _plugin.show(
-        id: _catchUpNotificationId,
-        title: plan.title,
-        body: plan.body,
-        notificationDetails: _details(languageCode),
-        payload: plan.payload,
-      );
-      await _schedulePreferences.setString(_catchUpDeliveredDateKey, today);
-      return 1;
-    } catch (_) {
-      return 0;
+      if (!await areNotificationsEnabled()) return 0;
+      active.addAll((await _plugin.getActiveNotifications()).map((n) => n.id));
+    } on PlatformException {
+      // Reusing the original ID also prevents a second notification card.
+    } on MissingPluginException {
+      // Platforms without an active-notification query.
+    }
+    var count = 0;
+    for (final plan in missed) {
+      final key = '$today/${plan.id}';
+      if (delivered.contains(key)) continue;
+      if (!active.contains(plan.id) && !_openedIds.contains(plan.id)) {
+        try {
+          await _plugin.show(
+            id: plan.id,
+            title: plan.title,
+            body: plan.body,
+            notificationDetails: _details(languageCode),
+            payload: plan.payload,
+          );
+          count++;
+        } catch (_) {
+          continue;
+        }
+      }
+      delivered.add(key);
+    }
+    await _schedulePreferences.setStringList(_deliveredKey, delivered.toList());
+    return count;
+  }
+
+  void _rememberOpened(NotificationResponse? response) {
+    final id = response?.id;
+    if (id != null && _planner.dateFromPayload(response?.payload) != null) {
+      _openedIds.add(id);
     }
   }
 
-  Future<void> _markCatchUpDeliveredForPayload(String? payload) async {
-    if (_planner.dateFromPayload(payload) == null) return;
-    try {
-      await _refreshLocalTimeZone();
-      final today = CivilDate.fromDateTime(_currentTime()).toIso8601String();
-      await _schedulePreferences.setString(_catchUpDeliveredDateKey, today);
-    } catch (_) {
-      // A failed preference write must not block notification navigation.
-    }
-  }
-
-  Future<void> _zonedSchedule({
+  Future<bool> _zonedSchedule({
     required int id,
     required String title,
     required String body,
@@ -376,6 +396,7 @@ class LocalExpirationNotificationScheduler
         androidScheduleMode: preferred,
         payload: payload,
       );
+      return preferExactTimes;
     } catch (_) {
       if (preferred == AndroidScheduleMode.inexactAllowWhileIdle) rethrow;
       await _plugin.zonedSchedule(
@@ -387,6 +408,7 @@ class LocalExpirationNotificationScheduler
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         payload: payload,
       );
+      return false;
     }
   }
 

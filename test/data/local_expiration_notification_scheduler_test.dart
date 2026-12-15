@@ -12,6 +12,7 @@ import 'package:timezone/timezone.dart' as time_zone;
 
 void main() {
   late _MockNotificationsPlugin plugin;
+  late _AndroidPlugin android;
 
   setUpAll(() {
     registerFallbackValue(const InitializationSettings());
@@ -25,6 +26,18 @@ void main() {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.withData({});
     plugin = _MockNotificationsPlugin();
+    android = _AndroidPlugin();
+    when(
+      () => plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >(),
+    ).thenReturn(android);
+    when(() => android.areNotificationsEnabled()).thenAnswer((_) async => true);
+    when(
+      () => android.canScheduleExactNotifications(),
+    ).thenAnswer((_) async => true);
+    when(() => plugin.getActiveNotifications()).thenAnswer((_) async => []);
     when(
       () => plugin.initialize(
         settings: any(named: 'settings'),
@@ -95,6 +108,7 @@ void main() {
       plugin: plugin,
       preferences: SharedPreferencesAsync(),
       localTimeZoneIdentifier: () async => 'Europe/Rome',
+      clock: () => DateTime(2026, 1, 1, 8),
     );
     addTearDown(scheduler.dispose);
     final oldSync = scheduler.synchronize(
@@ -151,6 +165,7 @@ void main() {
       plugin: plugin,
       preferences: SharedPreferencesAsync(),
       localTimeZoneIdentifier: () async => timeZoneIdentifier,
+      clock: () => DateTime(2026, 1, 1, 8),
     );
     addTearDown(scheduler.dispose);
     final product = _product(CivilDate(2026, 12, 20));
@@ -260,6 +275,7 @@ void main() {
         plugin: plugin,
         preferences: SharedPreferencesAsync(),
         localTimeZoneIdentifier: () async => 'Europe/Rome',
+        clock: () => DateTime(2026, 1, 1, 8),
         maximumScheduledNotifications: 1,
       );
       addTearDown(scheduler.dispose);
@@ -296,6 +312,7 @@ void main() {
       plugin: plugin,
       preferences: SharedPreferencesAsync(),
       localTimeZoneIdentifier: () async => 'Europe/Rome',
+      clock: () => DateTime(2026, 1, 1, 8),
     );
     addTearDown(scheduler.dispose);
     final result = await scheduler.synchronize(
@@ -344,6 +361,161 @@ void main() {
     ).called(1);
   });
 
+  test(
+    'preavviso attivo non duplicato al ritorno e dopo la rimozione',
+    () async {
+      when(
+        () => plugin.pendingNotificationRequests(),
+      ).thenAnswer((_) async => []);
+      var visible = true;
+      when(() => plugin.getActiveNotifications()).thenAnswer(
+        (_) async => [if (visible) const ActiveNotification(id: -20261215)],
+      );
+      final scheduler = LocalExpirationNotificationScheduler(
+        plugin: plugin,
+        preferences: SharedPreferencesAsync(),
+        localTimeZoneIdentifier: () async => 'Europe/Rome',
+        clock: () => DateTime(2026, 12, 14, 11),
+      );
+      addTearDown(scheduler.dispose);
+      for (final active in [true, false]) {
+        visible = active;
+        final result = await scheduler.synchronize(
+          [_product(CivilDate(2026, 12, 15))],
+          hour: 9,
+          minute: 0,
+          daysBefore: 1,
+        );
+        expect(result.catchUpDelivered, 0);
+      }
+      verifyNever(
+        () => plugin.show(
+          id: any(named: 'id'),
+          title: any(named: 'title'),
+          body: any(named: 'body'),
+          notificationDetails: any(named: 'notificationDetails'),
+          payload: any(named: 'payload'),
+        ),
+      );
+    },
+  );
+
+  test('recupera solo il piano mancante dopo il consenso', () async {
+    when(
+      () => plugin.pendingNotificationRequests(),
+    ).thenAnswer((_) async => []);
+    when(
+      () => plugin.getActiveNotifications(),
+    ).thenAnswer((_) async => [const ActiveNotification(id: 20261214)]);
+    var enabled = false;
+    when(
+      () => android.areNotificationsEnabled(),
+    ).thenAnswer((_) async => enabled);
+    final scheduler = LocalExpirationNotificationScheduler(
+      plugin: plugin,
+      preferences: SharedPreferencesAsync(),
+      localTimeZoneIdentifier: () async => 'Europe/Rome',
+      clock: () => DateTime(2026, 12, 14, 11),
+    );
+    addTearDown(scheduler.dispose);
+    Future<int> sync() async => (await scheduler.synchronize(
+      [_product(CivilDate(2026, 12, 14)), _product(CivilDate(2026, 12, 15))],
+      hour: 9,
+      minute: 0,
+      daysBefore: 1,
+    )).catchUpDelivered;
+    expect(await sync(), 0);
+    enabled = true;
+    expect(await sync(), 1);
+    expect(await sync(), 0);
+    verify(
+      () => plugin.show(
+        id: -20261215,
+        title: any(named: 'title'),
+        body: any(named: 'body'),
+        notificationDetails: any(named: 'notificationDetails'),
+        payload: 'expiry-date:2026-12-15',
+      ),
+    ).called(1);
+  });
+
+  test(
+    'riallinea alla concessione, al ripiego e alla revoca degli allarmi esatti',
+    () async {
+      var permitted = false;
+      var failOnce = true;
+      final modes = <AndroidScheduleMode>[];
+      final pending = <PendingNotificationRequest>[];
+      when(
+        () => android.canScheduleExactNotifications(),
+      ).thenAnswer((_) async => permitted);
+      when(
+        () => plugin.pendingNotificationRequests(),
+      ).thenAnswer((_) async => List.of(pending));
+      when(
+        () => plugin.cancel(id: any(named: 'id')),
+      ).thenAnswer((_) async => pending.clear());
+      when(
+        () => plugin.zonedSchedule(
+          id: any(named: 'id'),
+          title: any(named: 'title'),
+          body: any(named: 'body'),
+          scheduledDate: any(named: 'scheduledDate'),
+          notificationDetails: any(named: 'notificationDetails'),
+          androidScheduleMode: any(named: 'androidScheduleMode'),
+          payload: any(named: 'payload'),
+        ),
+      ).thenAnswer((call) async {
+        final mode =
+            call.namedArguments[#androidScheduleMode] as AndroidScheduleMode;
+        if (mode == AndroidScheduleMode.exactAllowWhileIdle && failOnce) {
+          failOnce = false;
+          throw StateError('permission changed');
+        }
+        modes.add(mode);
+        pending.add(
+          const PendingNotificationRequest(
+            20261215,
+            'Latte',
+            'scade',
+            'expiry-date:2026-12-15',
+          ),
+        );
+      });
+      final scheduler = LocalExpirationNotificationScheduler(
+        plugin: plugin,
+        preferences: SharedPreferencesAsync(),
+        localTimeZoneIdentifier: () async => 'Europe/Rome',
+        clock: () => DateTime(2026, 12, 14, 11),
+      );
+      addTearDown(scheduler.dispose);
+      Future<void> sync() async {
+        await scheduler.synchronize(
+          [_product(CivilDate(2026, 12, 15))],
+          hour: 9,
+          minute: 0,
+          daysBefore: 0,
+          preferExactTimes: true,
+        );
+      }
+
+      await sync();
+      await sync();
+      permitted = true;
+      await sync();
+      await sync();
+      await sync();
+      permitted = false;
+      await sync();
+      expect(modes, [
+        AndroidScheduleMode.inexactAllowWhileIdle,
+        AndroidScheduleMode.inexactAllowWhileIdle,
+        AndroidScheduleMode.exactAllowWhileIdle,
+        AndroidScheduleMode.inexactAllowWhileIdle,
+      ]);
+    },
+  );
+
   test('usa allarmi esatti quando richiesti, con ripiego', () async {
     when(
       () => plugin.pendingNotificationRequests(),
@@ -384,6 +556,9 @@ void main() {
     expect(result.failed, 0);
   });
 }
+
+class _AndroidPlugin extends Mock
+    implements AndroidFlutterLocalNotificationsPlugin {}
 
 class _MockNotificationsPlugin extends Mock
     implements FlutterLocalNotificationsPlugin {}
